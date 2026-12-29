@@ -167,15 +167,18 @@
   const ritualTabs = document.querySelectorAll('[data-ritual-tab]');
   const ritualCap = document.querySelector('[data-ritual-cap]');
   const ritualBody = document.querySelector('[data-ritual-body]');
+  const ritualNozzle = document.querySelector('[data-ritual-nozzle]');
+  const ritualCanvasEl = document.querySelector('[data-ritual-canvas]');
   const ritualManImg = document.querySelector('[data-ritual-man-img]');
   const ritualLabel = document.querySelector('[data-ritual-active-label]');
   const ritualRig = document.querySelector('[data-ritual-rig]');
 
-  const CAP_SPLITS = {
-    'noir-sculpt': 22,
-    'amber-crystal': 22,
-    'rose-crystal': 21.5,
-    'sovereign-gold': 24.5
+  // Calibrated per-bottle cap split, nozzle top, and canvas top inside the 2:3 .ritual-bottle-rig
+  const RITUAL_RIG_CONFIG = {
+    'noir-sculpt': { split: 22, nozzleTop: '14.5%', canvasTop: '-60%' },
+    'amber-crystal': { split: 22, nozzleTop: '14.5%', canvasTop: '-60%' },
+    'rose-crystal': { split: 27, nozzleTop: '20%', canvasTop: '-54.5%' },
+    'sovereign-gold': { split: 35, nozzleTop: '27.5%', canvasTop: '-47%' }
   };
 
   const RITUAL_MODELS = {
@@ -200,17 +203,23 @@
 
       if (ritualLabel) ritualLabel.textContent = `${prod.name} · Scroll to spray`;
 
-      const split = CAP_SPLITS[id] || 22;
+      const cfg = RITUAL_RIG_CONFIG[id] || RITUAL_RIG_CONFIG['noir-sculpt'];
       const model = RITUAL_MODELS[id];
       const applySwap = () => {
         if (ritualCap) {
           ritualCap.src = prod.image;
-          ritualCap.style.clipPath = `inset(0 0 ${100 - split}% 0)`;
+          ritualCap.style.clipPath = `inset(0 0 ${100 - cfg.split}% 0)`;
         }
         if (ritualBody) {
           ritualBody.src = prod.image;
           ritualBody.alt = prod.name;
-          ritualBody.style.clipPath = `inset(${split}% 0 0 0)`;
+          ritualBody.style.clipPath = `inset(${cfg.split}% 0 0 0)`;
+        }
+        if (ritualNozzle) {
+          ritualNozzle.style.top = cfg.nozzleTop;
+        }
+        if (ritualCanvasEl) {
+          ritualCanvasEl.style.top = cfg.canvasTop;
         }
         if (ritualManImg && model) {
           ritualManImg.src = model.src;
