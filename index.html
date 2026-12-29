@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>HUSHÉ — Scent Is Your Signature</title>
+  <meta name="description" content="HUSHÉ Luxury Fragrances. Discover a fragrance that speaks before you do — modern luxury Eau de Parfum crafted for unforgettable presence." />
+  <meta name="theme-color" content="#F5F1E9" />
+
+  <link rel="icon" type="image/png" href="assets/images/hushe-logo.png" />
+
+  <!-- Preconnect & Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Preload critical hero assets -->
+  <link rel="preload" as="image" href="assets/images/hushe-logo.png" />
+  <link rel="preload" as="image" href="assets/images/hushe-luxe-black-gold.png" />
+
+  <link rel="stylesheet" href="css/index.css" />
+  <noscript>
+    <style>
+      html.is-loading .reveal-init,
+      .mask__inner { opacity: 1 !important; transform: none !important; }
+      .preloader { display: none !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================== PRELOADER ============================== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <img
+        src="assets/images/hushe-logo.png"
+        alt=""
+        width="1774"
+        height="887"
+        class="preloader__logo"
+      />
+      <div class="preloader__line"><span></span></div>
+    </div>
+  </div>
+
+  <!-- ============================== NAVIGATION ============================== -->
+  <header id="nav" class="nav" data-nav data-nav-theme="light">
+    <div class="nav__inner">
+      <a href="#hero" class="nav__brand" data-scroll-to="#hero" aria-label="HUSHÉ, back to top">
+        <img
+          src="assets/images/hushe-logo.png"
+          alt="HUSHÉ Fragrances"
+          width="1774"
+          height="887"
+          class="nav__logo"
+        />
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <ul>
+          <li><a href="#hero" data-scroll-to="#hero" aria-current="page">Home</a></li>
+          <li><a href="#collection" data-scroll-to="#collection">Shop</a></li>
+          <li><a href="#experience" data-scroll-to="#experience">Experience</a></li>
+          <li><a href="#story" data-scroll-to="#story">Our Story</a></li>
+          <li><a href="#footer" data-scroll-to="#footer">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav__actions">
+        <button type="button" class="icon-btn" data-open-search aria-label="Search fragrances">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4.5 4.5" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn bag-btn"
+          data-open-cart
+          aria-label="Shopping bag, 0 items"
+          aria-haspopup="dialog"
+          aria-controls="cart-drawer"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5.5 8.5h13l-1 12h-11z" />
+            <path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" />
+          </svg>
+          <span class="bag-btn__count" data-cart-count aria-hidden="true">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn nav__menu-btn"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 8h16M4 16h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <div class="mobile-menu__backdrop" data-menu-close></div>
+    <nav class="mobile-menu__panel" aria-label="Mobile">
+      <div class="mobile-menu__head">
+        <span class="eyebrow">HUSHÉ — Navigation</span>
+        <button type="button" class="icon-btn" data-menu-close aria-label="Close menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-menu__list">
+        <li><a href="#hero" data-scroll-to="#hero" data-menu-close>Home</a></li>
+        <li><a href="#collection" data-scroll-to="#collection" data-menu-close>Shop Collection</a></li>
+        <li><a href="#experience" data-scroll-to="#experience" data-menu-close>Fragrance Experience</a></li>
+        <li><a href="#story" data-scroll-to="#story" data-menu-close>Our Story</a></li>
+        <li><a href="#philosophy" data-scroll-to="#philosophy" data-menu-close>Philosophy</a></li>
+        <li><a href="#footer" data-scroll-to="#footer" data-menu-close>Contact</a></li>
+      </ul>
+      <div class="mobile-menu__foot">
+        <p>Eau de Parfum · 100 ML / 3.4 FL.OZ.</p>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ============================== FIXED SCROLL-CHOREOGRAPHED STAGE BOTTLE ============================== -->
+  <div class="stage-bottle" id="stage-bottle" aria-hidden="true">
+    <div class="stage-bottle__float" data-stage-float>
+      <img
+        src="assets/images/hushe-luxe-black-gold.png"
+        alt=""
+        width="1024"
+        height="1536"
+        class="stage-bottle__img stage-bottle__img--active"
+        data-stage-img="noir"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+
+  <!-- ============================== MAIN CONTENT ============================== -->
+  <main id="main">
+
+    <!-- SECTION 01 — PREMIUM HERO EXPERIENCE -->
+    <section id="hero" class="hero" data-theme="dark" aria-label="HUSHÉ Hero">
+      <div class="hero__ambient" aria-hidden="true"></div>
+      <div class="hero__floral-bg" aria-hidden="true">
+        <img
+          src="assets/images/crimson-floral-accent.jpg"
+          alt=""
+          width="1024"
+          height="1024"
+          class="hero__floral-img"
+        />
+      </div>
+
+      <div class="container hero__layout">
+        <!-- Left: Editorial Headline & Story -->
+        <div class="hero__content">
+          <p class="eyebrow hero__eyebrow reveal-init" data-hero-eyebrow>
+            Maison de Parfum · Eau de Parfum
+          </p>
+
+          <h1 class="hero__title">
+            <span class="mask"><span class="mask__inner reveal-init" data-hero-line>SCENT IS</span></span>
+            <span class="mask"><span class="mask__inner reveal-init" data-hero-line>YOUR <em>SIGNATURE.</em></span></span>
+          </h1>
+
+          <div class="hero__rule-row reveal-init" data-hero-sub>
+            <span class="hero__rule" aria-hidden="true"></span>
+            <p class="hero__subtitle">
+              Discover a fragrance that speaks before you do. Crafted for bold, unforgettable presence.
+            </p>
+          </div>
+
+          <div class="hero__cta-wrap reveal-init" data-hero-cta>
+            <a href="#collection" class="btn btn--ghost" data-scroll-to="#collection">
+              <span>EXPLORE COLLECTION</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Center: Focal Bottle Stage + Reflection -->
+        <div class="hero__visual" data-hero-visual>
+          <div class="hero__halo" aria-hidden="true"></div>
+          <div class="hero__bottle-slot" data-hero-slot aria-hidden="true"></div>
+          <div class="hero__reflection" aria-hidden="true">
+            <img
+              src="assets/images/hushe-luxe-black-gold.png"
+              alt=""
+              width="1024"
+              height="1536"
+              class="hero__reflection-img"
+              data-hero-reflection
+            />
+          </div>
+        </div>
+
+        <!-- Right: Product Details & Crimson Add to Bag CTA -->
+        <aside class="hero__details reveal-init" data-hero-spec aria-label="Selected fragrance details">
+          <span class="hero__details-label">Details</span>
+          <strong class="hero__details-price" data-hero-price>$210</strong>
+          <div class="hero__stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <span class="hero__details-vol" data-hero-vol>100 ml · Eau de Parfum</span>
+          <button type="button" class="btn btn--crimson hero__add-btn" data-hero-add="noir-sculpt">
+            <span>Add to Bag +</span>
+          </button>
+        </aside>
+      </div>
+
+      <!-- Bottom Orbital Fragrance Selector -->
+      <div class="container hero__selector-wrap reveal-init" data-hero-cta>
+        <div class="hero__selector" role="tablist" aria-label="Select Hero Fragrance">
+          <button type="button" class="hero__sel-btn is-active" role="tab" aria-selected="true" data-hero-pick="noir-sculpt">
+            <span class="hero__sel-pill">NOIR SCULPT</span>
+          </button>
+          <button type="button" class="hero__sel-btn" role="tab" aria-selected="false" data-hero-pick="amber-crystal">
+            <span class="hero__sel-pill">AMBER CRYSTAL</span>
+          </button>
+          <button type="button" class="hero__sel-btn" role="tab" aria-selected="false" data-hero-pick="rose-crystal">
+            <span class="hero__sel-pill">ROSE CRYSTAL</span>
+          </button>
+          <button type="button" class="hero__sel-btn" role="tab" aria-selected="false" data-hero-pick="sovereign-gold">
+            <span class="hero__sel-pill">SOVEREIGN GOLD</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 — BRAND STORYTELLING -->
+    <section id="story" class="story" data-theme="light" aria-labelledby="story-title">
+      <div class="container story__grid">
+        <div class="story__editorial">
+          <p class="eyebrow" data-reveal-fade>02 · Brand Story</p>
+          <h2 id="story-title" class="display story__title">
+            <span class="mask"><span class="mask__inner" data-story-line>MORE THAN A FRAGRANCE.</span></span>
+            <span class="mask"><span class="mask__inner" data-story-line>IT’S YOUR <em>PRESENCE.</em></span></span>
+          </h2>
+          <div class="story__divider" data-story-divider aria-hidden="true"></div>
+          <p class="story__copy" data-reveal-fade>
+            HUSHÉ is an expression of individuality, confidence, and unforgettable presence.
+            Every fragrance tells a story. Every moment leaves a signature.
+          </p>
+          <div class="story__pillars" data-reveal-fade>
+            <div class="pillar">
+              <span class="pillar__num">01</span>
+              <span class="pillar__label">Modern Luxury</span>
+            </div>
+            <div class="pillar">
+              <span class="pillar__num">02</span>
+              <span class="pillar__label">Sculpted Crystal</span>
+            </div>
+            <div class="pillar">
+              <span class="pillar__num">03</span>
+              <span class="pillar__label">Lasting Sillage</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="story__visual">
+          <div class="editorial-frame" data-story-slot>
+            <div class="editorial-frame__mask">
+              <div class="story__bottle-spacer" aria-hidden="true"></div>
+            </div>
+            <div class="editorial-frame__caption">
+              <span>HUSHÉ FRAGRANCES</span>
+              <span>Crafted for Presence</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITORIAL MARQUEE BAND -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" data-marquee>
+        <span>SCENT IS YOUR SIGNATURE</span>
+        <span class="marquee__dot">◆</span>
+        <span>HUSHÉ FRAGRANCES</span>
+        <span class="marquee__dot">◆</span>
+        <span>EAU DE PARFUM · 100 ML</span>
+        <span class="marquee__dot">◆</span>
+        <span>LEAVE A LITTLE MYSTERY</span>
+        <span class="marquee__dot">◆</span>
+        <span>SCENT IS YOUR SIGNATURE</span>
+        <span class="marquee__dot">◆</span>
+        <span>HUSHÉ FRAGRANCES</span>
+        <span class="marquee__dot">◆</span>
+        <span>EAU DE PARFUM · 100 ML</span>
+        <span class="marquee__dot">◆</span>
+        <span>LEAVE A LITTLE MYSTERY</span>
+        <span class="marquee__dot">◆</span>
+      </div>
+    </div>
+
+    <!-- SECTION 03 — INGREDIENTS & ACCORD ARCHITECTURE -->
+    <section id="ingredients" class="ingredients" data-theme="dark" aria-labelledby="ingredients-title">
+      <div class="ingredients__pin" data-ing-pin>
+        <div class="container ingredients__grid">
+          <div class="ingredients__left">
+            <p class="eyebrow eyebrow--gold" data-ing-fade>03 · Fragrance Architecture</p>
+            <h2 id="ingredients-title" class="display ingredients__title">
+              <span class="mask"><span class="mask__inner" data-ing-line>WHAT’S</span></span>
+              <span class="mask"><span class="mask__inner" data-ing-line>INSIDE</span></span>
+              <span class="mask"><span class="mask__inner" data-ing-line><em>MATTERS.</em></span></span>
+            </h2>
+            <p class="ingredients__copy" data-ing-fade>
+              Every HUSHÉ Eau de Parfum is structured in evolving layers—crafted to unfold effortlessly from the first mist to its lingering dry-down.
+            </p>
+
+            <!-- 4 Product Ingredient Switcher Tabs -->
+            <div class="ing-tabs" role="tablist" aria-label="Select fragrance ingredients" data-ing-fade>
+              <button type="button" class="ing-tab is-active" role="tab" aria-selected="true" data-ing-tab="noir-sculpt">Noir Sculpt</button>
+              <button type="button" class="ing-tab" role="tab" aria-selected="false" data-ing-tab="amber-crystal">Amber Crystal</button>
+              <button type="button" class="ing-tab" role="tab" aria-selected="false" data-ing-tab="rose-crystal">Rose Crystal</button>
+              <button type="button" class="ing-tab" role="tab" aria-selected="false" data-ing-tab="sovereign-gold">Sovereign Gold</button>
+            </div>
+          </div>
+
+          <div class="ingredients__stage">
+            <div class="ingredients__halo" aria-hidden="true"></div>
+            <div class="ingredients__bottle-slot" data-ing-slot aria-hidden="true"></div>
+
+            <!-- SVG Symmetrical Curved Luxury Leader Lines (identical geometry) -->
+            <svg class="ing__lines" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <linearGradient id="ingLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#E2CCA2" stop-opacity="0.95" />
+                  <stop offset="50%" stop-color="#C8A972" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#E11D2E" stop-opacity="0.9" />
+                </linearGradient>
+              </defs>
+
+              <path class="ing__path" data-ing-path="0" pathLength="1" d="M 228 165 Q 204 118 168 118" />
+              <circle class="ing__dot" data-ing-dot="0" cx="228" cy="165" r="3.5" />
+
+              <path class="ing__path" data-ing-path="1" pathLength="1" d="M 372 165 Q 396 118 432 118" />
+              <circle class="ing__dot" data-ing-dot="1" cx="372" cy="165" r="3.5" />
+
+              <path class="ing__path" data-ing-path="2" pathLength="1" d="M 228 355 Q 204 402 168 402" />
+              <circle class="ing__dot" data-ing-dot="2" cx="228" cy="355" r="3.5" />
+
+              <path class="ing__path" data-ing-path="3" pathLength="1" d="M 372 355 Q 396 402 432 402" />
+              <circle class="ing__dot" data-ing-dot="3" cx="372" cy="355" r="3.5" />
+            </svg>
+
+            <!-- 4 Callout Orbs (dynamic per product) -->
+            <div class="ing ing--tl" data-ing="tl">
+              <span class="ing__orb" data-ing-orb>01</span>
+              <div class="ing__text">
+                <strong data-ing-name="0">Black Cardamom</strong>
+                <span data-ing-desc="0">Warm spiced nocturnal lift</span>
+              </div>
+            </div>
+
+            <div class="ing ing--tr" data-ing="tr">
+              <span class="ing__orb" data-ing-orb>02</span>
+              <div class="ing__text">
+                <strong data-ing-name="1">Smoked Oud</strong>
+                <span data-ing-desc="1">Bold resinous heart</span>
+              </div>
+            </div>
+
+            <div class="ing ing--bl" data-ing="bl">
+              <span class="ing__orb" data-ing-orb>03</span>
+              <div class="ing__text">
+                <strong data-ing-name="2">Dark Labdanum</strong>
+                <span data-ing-desc="2">Deep leather-wrapped shadow</span>
+              </div>
+            </div>
+
+            <div class="ing ing--br" data-ing="br">
+              <span class="ing__orb" data-ing-orb>04</span>
+              <div class="ing__text">
+                <strong data-ing-name="3">Madagascar Vanilla</strong>
+                <span data-ing-desc="3">Velvet lingering base</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 — SIGNATURE COLLECTION (3D CURVED ARC) -->
+    <section id="collection" class="collection" data-theme="dark" aria-labelledby="collection-title">
+      <div class="collection__pin" data-collection-pin>
+        <div class="container collection__header">
+          <div>
+            <p class="eyebrow eyebrow--gold" data-reveal-fade>04 · The Signature Collection</p>
+            <h2 id="collection-title" class="display collection__title">
+              <span class="mask"><span class="mask__inner" data-coll-line>Four Signatures.</span></span>
+              <span class="mask"><span class="mask__inner" data-coll-line>One Unforgettable House.</span></span>
+            </h2>
+          </div>
+          <p class="collection__hint" aria-hidden="true">
+            <span>Scroll to explore</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          </p>
+        </div>
+
+        <div class="collection__arc-stage" data-carousel>
+          <div class="collection__arc-track" data-carousel-track>
+
+            <!-- Product 1 -->
+            <article class="product-card arc-card" data-card data-product-id="noir-sculpt">
+              <div class="product-card__media">
+                <span class="product-card__index">01</span>
+                <img
+                  src="assets/images/hushe-luxe-black-gold.png"
+                  alt="HUSHÉ Noir Sculpt Perfume Bottle"
+                  width="1024"
+                  height="1536"
+                  loading="lazy"
+                  decoding="async"
+                  class="product-card__img"
+                />
+              </div>
+              <div class="product-card__body">
+                <span class="product-card__category">Oriental · Eau de Parfum</span>
+                <h3 class="product-card__name">HUSHÉ Noir Sculpt</h3>
+                <p class="product-card__desc">
+                  Sculpted obsidian glass embraced by molten gold. Bold, magnetic, and unmistakably nocturnal.
+                </p>
+                <div class="product-card__meta">
+                  <span>100 ML / 3.4 FL.OZ.</span>
+                  <span class="product-card__price">$210</span>
+                </div>
+                <div class="product-card__actions">
+                  <button type="button" class="btn btn--gold btn--sm" data-quick-view="noir-sculpt">
+                    <span>DISCOVER</span>
+                  </button>
+                  <button type="button" class="btn btn--outline-light btn--sm" data-add-to-cart="noir-sculpt">
+                    <span>ADD TO BAG</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 2 -->
+            <article class="product-card arc-card" data-card data-product-id="amber-crystal">
+              <div class="product-card__media">
+                <span class="product-card__index">02</span>
+                <img
+                  src="assets/images/hushe-amber-crystal.png"
+                  alt="HUSHÉ Amber Crystal Perfume Bottle"
+                  width="1024"
+                  height="1536"
+                  loading="lazy"
+                  decoding="async"
+                  class="product-card__img"
+                />
+              </div>
+              <div class="product-card__body">
+                <span class="product-card__category">Woody · Eau de Parfum</span>
+                <h3 class="product-card__name">HUSHÉ Amber Crystal</h3>
+                <p class="product-card__desc">
+                  Faceted cognac crystal radiating golden warmth. Rich, enveloping, and effortlessly refined.
+                </p>
+                <div class="product-card__meta">
+                  <span>100 ML / 3.4 FL.OZ.</span>
+                  <span class="product-card__price">$195</span>
+                </div>
+                <div class="product-card__actions">
+                  <button type="button" class="btn btn--gold btn--sm" data-quick-view="amber-crystal">
+                    <span>DISCOVER</span>
+                  </button>
+                  <button type="button" class="btn btn--outline-light btn--sm" data-add-to-cart="amber-crystal">
+                    <span>ADD TO BAG</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 3 -->
+            <article class="product-card arc-card" data-card data-product-id="rose-crystal">
+              <div class="product-card__media">
+                <span class="product-card__index">03</span>
+                <img
+                  src="assets/images/hushe-rose-crystal.png"
+                  alt="HUSHÉ Rose Crystal Perfume Bottle"
+                  width="1145"
+                  height="1374"
+                  loading="lazy"
+                  decoding="async"
+                  class="product-card__img"
+                />
+              </div>
+              <div class="product-card__body">
+                <span class="product-card__category">Floral · Eau de Parfum</span>
+                <h3 class="product-card__name">HUSHÉ Rose Crystal</h3>
+                <p class="product-card__desc">
+                  Luminous rose-quartz crystal crowned with a sculpted blossom. Delicate, radiant, and quietly captivating.
+                </p>
+                <div class="product-card__meta">
+                  <span>100 ML / 3.4 FL.OZ.</span>
+                  <span class="product-card__price">$190</span>
+                </div>
+                <div class="product-card__actions">
+                  <button type="button" class="btn btn--gold btn--sm" data-quick-view="rose-crystal">
+                    <span>DISCOVER</span>
+                  </button>
+                  <button type="button" class="btn btn--outline-light btn--sm" data-add-to-cart="rose-crystal">
+                    <span>ADD TO BAG</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 4 -->
+            <article class="product-card arc-card" data-card data-product-id="sovereign-gold">
+              <div class="product-card__media">
+                <span class="product-card__index">04</span>
+                <img
+                  src="assets/images/hushe-luxury-gold.png"
+                  alt="HUSHÉ Sovereign Gold Perfume Bottle"
+                  width="1230"
+                  height="1278"
+                  loading="lazy"
+                  decoding="async"
+                  class="product-card__img"
+                />
+              </div>
+              <div class="product-card__body">
+                <span class="product-card__category">Fresh · Eau de Parfum</span>
+                <h3 class="product-card__name">HUSHÉ Sovereign Gold</h3>
+                <p class="product-card__desc">
+                  Architectural smoked glass with brushed gold precision. Crisp, commanding, and timelessly modern.
+                </p>
+                <div class="product-card__meta">
+                  <span>100 ML / 3.4 FL.OZ.</span>
+                  <span class="product-card__price">$205</span>
+                </div>
+                <div class="product-card__actions">
+                  <button type="button" class="btn btn--gold btn--sm" data-quick-view="sovereign-gold">
+                    <span>DISCOVER</span>
+                  </button>
+                  <button type="button" class="btn btn--outline-light btn--sm" data-add-to-cart="sovereign-gold">
+                    <span>ADD TO BAG</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="container collection__controls">
+          <button type="button" class="arc-nav-btn" data-carousel-prev aria-label="Previous fragrance">←</button>
+          <div class="arc-dots" data-carousel-dots role="tablist" aria-label="Select fragrance"></div>
+          <span class="collection__counter" data-collection-counter>01 / 04</span>
+          <button type="button" class="arc-nav-btn" data-carousel-next aria-label="Next fragrance">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 — FRAGRANCE EXPERIENCE -->
+    <section id="experience" class="experience" data-theme="light" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="experience__head">
+          <p class="eyebrow" data-reveal-fade>05 · Fragrance Experience</p>
+          <h2 id="experience-title" class="display experience__title">
+            <span class="mask"><span class="mask__inner" data-exp-line>FIND YOUR</span></span>
+            <span class="mask"><span class="mask__inner" data-exp-line>SIGNATURE <em>SCENT.</em></span></span>
+          </h2>
+        </div>
+
+        <div class="experience__grid">
+          <div class="families" role="tablist" aria-label="Fragrance Families">
+            <button
+              type="button"
+              class="family-item is-active"
+              role="tab"
+              aria-selected="true"
+              data-family="woody"
+            >
+              <span class="family-item__num">01</span>
+              <span class="family-item__content">
+                <span class="family-item__name">Woody</span>
+                <span class="family-item__desc">Grounded, structured warmth with a refined, lingering depth.</span>
+              </span>
+              <span class="family-item__arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button
+              type="button"
+              class="family-item"
+              role="tab"
+              aria-selected="false"
+              data-family="floral"
+            >
+              <span class="family-item__num">02</span>
+              <span class="family-item__content">
+                <span class="family-item__name">Floral</span>
+                <span class="family-item__desc">Luminous, expressive softness balanced with modern clarity.</span>
+              </span>
+              <span class="family-item__arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button
+              type="button"
+              class="family-item"
+              role="tab"
+              aria-selected="false"
+              data-family="fresh"
+            >
+              <span class="family-item__num">03</span>
+              <span class="family-item__content">
+                <span class="family-item__name">Fresh</span>
+                <span class="family-item__desc">Crisp, effortless radiance designed for luminous everyday wear.</span>
+              </span>
+              <span class="family-item__arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button
+              type="button"
+              class="family-item"
+              role="tab"
+              aria-selected="false"
+              data-family="oriental"
+            >
+              <span class="family-item__num">04</span>
+              <span class="family-item__content">
+                <span class="family-item__name">Oriental</span>
+                <span class="family-item__desc">Sensual, opulent intensity crafted for unforgettable evenings.</span>
+              </span>
+              <span class="family-item__arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="experience__stage">
+            <div class="experience__card" data-family-stage>
+              <div class="experience__card-bg" aria-hidden="true"></div>
+              <img
+                src="assets/images/hushe-amber-crystal.png"
+                alt="HUSHÉ Amber Crystal — Woody Signature"
+                width="1024"
+                height="1536"
+                loading="lazy"
+                decoding="async"
+                class="experience__img"
+                data-family-img
+              />
+              <div class="experience__caption">
+                <span class="eyebrow eyebrow--gold" data-family-tag>Woody · Signature Pairing</span>
+                <h3 class="experience__product" data-family-product>HUSHÉ Amber Crystal</h3>
+                <p class="experience__notes" data-family-notes>Curated signature blend · 100 ML Eau de Parfum</p>
+                <button type="button" class="btn btn--primary btn--sm" data-family-cta data-quick-view="amber-crystal">
+                  <span>EXPLORE PAIRING</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05 — CINEMATIC PRODUCT SHOWCASE -->
+    <section id="showcase" class="showcase" data-theme="dark" aria-labelledby="showcase-title">
+      <div class="showcase__pin" data-showcase-pin>
+        <div class="showcase__bg" data-showcase-bg aria-hidden="true"></div>
+        <div class="showcase__floral-bg" aria-hidden="true">
+          <img
+            src="assets/images/white-floral-accent.jpg"
+            alt=""
+            width="1024"
+            height="768"
+            loading="lazy"
+            decoding="async"
+            class="showcase__floral-img"
+          />
+        </div>
+        <div class="showcase__gold-ring showcase__gold-ring--outer" data-showcase-ring="1" aria-hidden="true"></div>
+        <div class="showcase__gold-ring showcase__gold-ring--inner" data-showcase-ring="2" aria-hidden="true"></div>
+
+        <div class="container showcase__inner">
+          <div class="showcase__text">
+            <p class="eyebrow eyebrow--gold" data-showcase-fade>06 · Architectural Craft</p>
+            <h2 id="showcase-title" class="display showcase__title" data-showcase-title>
+              Sculpted in Light.<br />Bottled in <em>Gold.</em>
+            </h2>
+            <p class="showcase__copy" data-showcase-fade>
+              Every HUSHÉ flacon is designed as a modern heirloom—faceted crystal, precision-milled
+              champagne gold, and an enduring Eau de Parfum concentration.
+            </p>
+            <ul class="showcase__specs" data-showcase-fade>
+              <li><span>01</span>Faceted Crystal Crown</li>
+              <li><span>02</span>Precision Gold Atomizer</li>
+              <li><span>03</span>Fine Mist Dispersion</li>
+            </ul>
+            <div class="showcase__actions" data-showcase-fade>
+              <button type="button" class="btn btn--crimson" data-quick-view="sovereign-gold">
+                <span>VIEW SOVEREIGN GOLD</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase__bottle-wrap">
+            <div class="showcase__stage" data-showcase-macro>
+              <div class="showcase__spotlight" aria-hidden="true"></div>
+              <div class="showcase__aura" data-spray-aura aria-hidden="true"></div>
+
+              <div class="showcase__rig-wrap">
+                <!-- Stage 1: Front-facing Sovereign Gold bottle -->
+                <img
+                  src="assets/images/hushe-luxury-gold.png"
+                  alt="HUSHÉ Sovereign Gold Flacon — Front View"
+                  width="1230"
+                  height="1278"
+                  loading="lazy"
+                  decoding="async"
+                  class="showcase__intro-bottle"
+                  data-showcase-intro-bottle
+                />
+
+                <!-- Stage 2 & 3: True full side-facing Faceted Amber Perfume Bottle + cap open & real canvas mist spray -->
+                <div class="bottle-rig" data-bottle-rig>
+                  <canvas class="spray-canvas" data-spray-canvas width="760" height="560" aria-hidden="true"></canvas>
+
+                  <div class="bottle-rig__nozzle" data-bottle-nozzle aria-hidden="true">
+                    <span class="nozzle-head"><i class="nozzle-orifice"></i></span>
+                    <span class="nozzle-neck"></span>
+                  </div>
+                  <img
+                    src="assets/images/Faceted%20Amber%20Perfume%20Bottle.png"
+                    alt=""
+                    width="1006"
+                    height="1564"
+                    loading="lazy"
+                    decoding="async"
+                    class="bottle-rig__cap"
+                    data-bottle-cap
+                  />
+                  <img
+                    src="assets/images/Faceted%20Amber%20Perfume%20Bottle.png"
+                    alt="HUSHÉ Faceted Amber Perfume Bottle — Side Profile"
+                    width="1006"
+                    height="1564"
+                    loading="lazy"
+                    decoding="async"
+                    class="bottle-rig__body"
+                    data-showcase-bottle
+                  />
+                </div>
+              </div>
+
+              <div class="showcase__stage-cue" aria-hidden="true">
+                <span class="showcase__dot"></span>
+                <span>Scroll to uncap &amp; release mist</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06 — BRAND PHILOSOPHY -->
+    <section id="philosophy" class="philosophy" data-theme="light" aria-labelledby="philosophy-title">
+      <div class="container philosophy__grid">
+        <div class="philosophy__visual">
+          <div class="philosophy__frame" data-parallax="-0.1">
+            <div class="editorial-frame__mask" data-image-reveal>
+              <img
+                src="assets/images/crimson-floral-accent.jpg"
+                alt=""
+                width="1024"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+                class="philosophy__floral-bg"
+                aria-hidden="true"
+              />
+              <img
+                src="assets/images/hushe-rose-crystal.png"
+                alt="HUSHÉ Rose Crystal Perfume Bottle"
+                width="1145"
+                height="1374"
+                loading="lazy"
+                decoding="async"
+                class="philosophy__img"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="philosophy__content">
+          <p class="eyebrow" data-reveal-fade>07 · Philosophy</p>
+          <h2 id="philosophy-title" class="display display--xl philosophy__title">
+            <span class="mask"><span class="mask__inner" data-phil-line>LEAVE A</span></span>
+            <span class="mask"><span class="mask__inner" data-phil-line>LITTLE</span></span>
+            <span class="mask"><span class="mask__inner" data-phil-line><em>MYSTERY.</em></span></span>
+          </h2>
+          <p class="philosophy__copy" data-reveal-fade>
+            True luxury never announces itself loudly. It lingers in the air after you’ve left the room—an
+            intimate signature that invites curiosity without ever explaining itself.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07 — FINAL CTA -->
+    <section id="final-cta" class="final-cta" data-theme="light" aria-labelledby="final-cta-title">
+      <div class="container final-cta__box">
+        <div class="final-cta__content">
+          <p class="eyebrow" data-reveal-fade>08 · The Invitation</p>
+          <h2 id="final-cta-title" class="display final-cta__title">
+            <span class="mask"><span class="mask__inner" data-cta-line>MAKE EVERY ENTRANCE</span></span>
+            <span class="mask"><span class="mask__inner" data-cta-line><em>UNFORGETTABLE.</em></span></span>
+          </h2>
+          <p class="final-cta__copy" data-reveal-fade>
+            Explore the complete HUSHÉ Eau de Parfum collection and claim the scent that becomes yours alone.
+          </p>
+          <div data-reveal-fade>
+            <a href="#collection" class="btn btn--primary" data-scroll-to="#collection">
+              <span>DISCOVER HUSHÉ</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="final-cta__visual" data-parallax="0.08">
+          <img
+            src="assets/images/hushe-luxury-gold.png"
+            alt="HUSHÉ Sovereign Gold Eau de Parfum"
+            width="1230"
+            height="1278"
+            loading="lazy"
+            decoding="async"
+            class="final-cta__img"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 08 — INTERACTIVE BOTTLE-TO-MODEL SPRAY RITUAL (ABOVE FOOTER) -->
+    <section id="ritual-spray" class="ritual-spray" data-theme="dark" aria-labelledby="ritual-spray-title">
+      <div class="ritual-spray__pin" data-ritual-pin>
+        <div class="container ritual-spray__grid">
+          <div class="ritual-spray__controls">
+            <p class="eyebrow eyebrow--gold" data-reveal-fade>09 · Signature Application</p>
+            <h2 id="ritual-spray-title" class="display ritual-spray__title">
+              <span class="mask"><span class="mask__inner" data-ritual-line>WEAR YOUR</span></span>
+              <span class="mask"><span class="mask__inner" data-ritual-line><em>PRESENCE.</em></span></span>
+            </h2>
+            <p class="ritual-spray__copy" data-reveal-fade>
+              Select a HUSHÉ signature flacon below, then scroll to uncap and mist the fragrance directly onto the pulse points.
+            </p>
+
+            <div class="ritual-tabs" role="tablist" aria-label="Select HUSHÉ Fragrance to Spray">
+              <button type="button" class="ritual-tab is-active" role="tab" aria-selected="true" data-ritual-tab="noir-sculpt">
+                <span class="ritual-tab__num">01</span>
+                <span class="ritual-tab__name">HUSHÉ Noir Sculpt</span>
+              </button>
+              <button type="button" class="ritual-tab" role="tab" aria-selected="false" data-ritual-tab="amber-crystal">
+                <span class="ritual-tab__num">02</span>
+                <span class="ritual-tab__name">HUSHÉ Amber Crystal</span>
+              </button>
+              <button type="button" class="ritual-tab" role="tab" aria-selected="false" data-ritual-tab="rose-crystal">
+                <span class="ritual-tab__num">03</span>
+                <span class="ritual-tab__name">HUSHÉ Rose Crystal</span>
+              </button>
+              <button type="button" class="ritual-tab" role="tab" aria-selected="false" data-ritual-tab="sovereign-gold">
+                <span class="ritual-tab__num">04</span>
+                <span class="ritual-tab__name">HUSHÉ Sovereign Gold</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ritual-spray__stage-wrap">
+            <div class="ritual-stage" data-ritual-stage>
+              <!-- Transparent PNG Model Portrait (switches per tab & appears on scroll when cap opens) -->
+              <div class="ritual-man" data-ritual-man>
+                <img
+                  src="assets/images/man-portrait.png"
+                  alt="Model wearing HUSHÉ Noir Sculpt fragrance"
+                  width="900"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                  class="ritual-man__img"
+                  data-ritual-man-img
+                />
+                <div class="ritual-man__scent-glow" data-ritual-glow aria-hidden="true"></div>
+              </div>
+
+              <!-- Active Tabbed Perfume Bottle + Open Cap + White Mist Canvas -->
+              <div class="ritual-bottle-rig" data-ritual-rig>
+                <canvas class="ritual-canvas" data-ritual-canvas width="760" height="560" aria-hidden="true"></canvas>
+
+                <div class="bottle-rig__nozzle ritual-nozzle" data-ritual-nozzle aria-hidden="true">
+                  <span class="nozzle-head"><i class="nozzle-orifice"></i></span>
+                  <span class="nozzle-neck"></span>
+                </div>
+
+                <img
+                  src="assets/images/hushe-luxe-black-gold.png"
+                  alt=""
+                  width="1024"
+                  height="1536"
+                  loading="lazy"
+                  decoding="async"
+                  class="ritual-bottle__cap"
+                  data-ritual-cap
+                />
+                <img
+                  src="assets/images/hushe-luxe-black-gold.png"
+                  alt="HUSHÉ Noir Sculpt Bottle"
+                  width="1024"
+                  height="1536"
+                  loading="lazy"
+                  decoding="async"
+                  class="ritual-bottle__body"
+                  data-ritual-body
+                />
+              </div>
+
+              <div class="ritual-stage__cue" aria-hidden="true">
+                <span class="showcase__dot"></span>
+                <span data-ritual-active-label>HUSHÉ Noir Sculpt · Scroll to spray</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================== SECTION 08 — PREMIUM FOOTER ============================== -->
+  <footer id="footer" class="footer" data-theme="light">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img
+            src="assets/images/hushe-logo.png"
+            alt="HUSHÉ Fragrances"
+            width="1774"
+            height="887"
+            loading="lazy"
+            decoding="async"
+            class="footer__logo"
+          />
+          <p class="footer__tagline">
+            Modern luxury fragrances crafted for individuality, confidence, and unforgettable presence.
+          </p>
+        </div>
+
+        <div class="footer__cols">
+          <div class="footer__col">
+            <h3 class="footer__heading">Explore</h3>
+            <ul>
+              <li><a href="#collection" data-scroll-to="#collection">Shop</a></li>
+              <li><a href="#story" data-scroll-to="#story">Our Story</a></li>
+              <li><a href="#experience" data-scroll-to="#experience">Fragrance Experience</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h3 class="footer__heading">Connect</h3>
+            <ul>
+              <li><button type="button" class="footer__link-btn" data-info-modal="contact">Contact</button></li>
+              <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h3 class="footer__heading">Legal</h3>
+            <ul>
+              <li><button type="button" class="footer__link-btn" data-info-modal="privacy">Privacy Policy</button></li>
+              <li><button type="button" class="footer__link-btn" data-info-modal="terms">Terms &amp; Conditions</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2026 HUSHÉ Fragrances. All rights reserved.</p>
+        <p class="footer__note">Eau de Parfum · 100 ML / 3.4 FL.OZ.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================== SEARCH OVERLAY ============================== -->
+  <div id="search-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--search">
+      <div class="modal__head">
+        <h2 id="search-title" class="eyebrow">Search Collection</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <div class="search-box">
+        <input
+          type="search"
+          id="search-input"
+          class="search-box__input"
+          placeholder="Search HUSHÉ fragrances (e.g. Amber, Rose, Noir, Gold)..."
+          autocomplete="off"
+        />
+      </div>
+      <div id="search-results" class="search-results" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- ============================== PRODUCT QUICK-VIEW MODAL ============================== -->
+  <div id="product-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--product">
+      <button type="button" class="icon-btn modal__close-abs" data-close-modal aria-label="Close product details">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <div class="pm__grid">
+        <div class="pm__media">
+          <img id="pm-img" src="assets/images/hushe-luxe-black-gold.png" alt="" width="1024" height="1536" />
+        </div>
+        <div class="pm__body">
+          <span id="pm-category" class="eyebrow"></span>
+          <h2 id="pm-title" class="pm__title"></h2>
+          <p id="pm-price" class="pm__price"></p>
+          <p id="pm-desc" class="pm__desc"></p>
+          <div class="pm__specs">
+            <div><span>Concentration</span><strong>Eau de Parfum</strong></div>
+            <div><span>Volume</span><strong>100 ML / 3.4 FL.OZ.</strong></div>
+            <div><span>Profile</span><strong id="pm-notes">Curated signature blend</strong></div>
+          </div>
+          <button type="button" id="pm-add" class="btn btn--primary pm__add">
+            <span>ADD TO BAG</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== SHOPPING BAG DRAWER ============================== -->
+  <aside id="cart-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="drawer__backdrop" data-close-cart></div>
+    <div class="drawer__panel">
+      <div class="drawer__head">
+        <h2 id="cart-title" class="drawer__title">Your Bag</h2>
+        <button type="button" class="icon-btn" data-close-cart aria-label="Close shopping bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+
+      <div id="cart-items" class="drawer__body"></div>
+
+      <div class="drawer__foot" id="cart-foot">
+        <div class="drawer__row">
+          <span>Complimentary Luxury Wrapping</span>
+          <span>Included</span>
+        </div>
+        <div class="drawer__total">
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">$0</strong>
+        </div>
+        <button type="button" id="checkout-btn" class="btn btn--primary drawer__checkout">
+          <span>PROCEED TO CHECKOUT</span>
+        </button>
+        <p id="checkout-msg" class="drawer__msg" hidden>
+          Thank you for exploring HUSHÉ. Boutique checkout is curated for preview.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================== INFO / LEGAL MODAL ============================== -->
+  <div id="info-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="info-title" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--info">
+      <div class="modal__head">
+        <h2 id="info-title" class="drawer__title"></h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <div id="info-body" class="info-body"></div>
+    </div>
+  </div>
+
+  <!-- Scripts: Lenis + GSAP + ScrollTrigger + App -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
