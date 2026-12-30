@@ -2079,12 +2079,46 @@ ul {
   width: 100%;
   min-height: clamp(500px, 66vh, 610px);
   border-radius: 28px;
-  border: 1px solid rgba(225, 29, 46, 0.3);
+  border: 1px solid rgba(200, 169, 114, 0.24);
   background:
-    radial-gradient(circle at 65% 55%, rgba(168, 18, 32, 0.28) 0%, rgba(11, 2, 4, 0.94) 70%),
-    #0B0204;
+    radial-gradient(circle at 30% 42%, rgba(190, 28, 44, 0.34) 0%, rgba(11, 2, 4, 0) 56%),
+    radial-gradient(circle at 76% 56%, rgba(200, 169, 114, 0.16) 0%, rgba(11, 2, 4, 0) 52%),
+    linear-gradient(155deg, #160407 0%, #0B0204 58%, #120306 100%);
   overflow: hidden;
-  box-shadow: 0 36px 76px rgba(0, 0, 0, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 224, 0.12),
+    0 40px 88px rgba(0, 0, 0, 0.78);
+}
+
+.ritual-stage__halo {
+  position: absolute;
+  right: 12px;
+  bottom: 42px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 169, 114, 0.2);
+  background: radial-gradient(circle, rgba(200, 169, 114, 0.14) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ritual-stage__badge {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  z-index: 6;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 169, 114, 0.28);
+  background: rgba(11, 2, 4, 0.62);
+  backdrop-filter: blur(8px);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(226, 204, 162, 0.9);
+  pointer-events: none;
 }
 
 .ritual-man {
@@ -2165,18 +2199,60 @@ ul {
   z-index: 2;
 }
 
-.ritual-stage__cue {
+.ritual-stage__footer {
   position: absolute;
+  left: 24px;
   right: 24px;
-  bottom: 20px;
+  bottom: 16px;
   z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(11, 2, 4, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+.ritual-stage__cue {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(226, 204, 162, 0.84);
+  color: rgba(226, 204, 162, 0.92);
+}
+
+.ritual-progress {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ritual-progress__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-light) 0%, var(--crimson) 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.ritual-steps {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: rgba(247, 241, 238, 0.45);
+}
+
+.ritual-steps span.is-lit {
+  color: var(--gold-light);
 }
 
 /* ==========================================================================

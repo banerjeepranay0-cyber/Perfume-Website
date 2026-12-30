@@ -623,23 +623,28 @@ window.HUSHE.initAnimations = function initAnimations() {
   };
   const gauss = () => (rand() + rand() + rand()) / 3 - 0.5;
 
-  const mistPuffs = Array.from({ length: 24 }, (_, i) => ({
-    delay: (i / 24) * 0.28,
-    angle: Math.PI + 0.24 + gauss() * 0.36,
-    dist: 80 + rand() * 440,
-    rStart: 10 + rand() * 14,
-    rEnd: 75 + rand() * 95,
-    alpha: 0.05 + rand() * 0.09
+  const mistPuffs = Array.from({ length: 36 }, (_, i) => ({
+    delay: (i / 36) * 0.26,
+    angle: Math.PI + 0.18 + gauss() * 0.44,
+    dist: 65 + rand() * 520,
+    rStart: 8 + rand() * 14,
+    rEnd: 78 + rand() * 120,
+    alpha: 0.045 + rand() * 0.085,
+    swirl: (rand() - 0.5) * 28
   }));
 
-  const mistDroplets = Array.from({ length: 320 }, () => ({
-    delay: rand() * 0.32,
-    angle: Math.PI + 0.24 + gauss() * 0.52,
-    dist: 45 + Math.pow(rand(), 0.72) * 580,
-    size: 0.7 + Math.pow(rand(), 1.8) * 2.6,
-    alpha: 0.28 + rand() * 0.68,
-    driftY: -12 - rand() * 28
-  }));
+  const mistDroplets = Array.from({ length: 480 }, () => {
+    const tier = rand();
+    return {
+      delay: rand() * 0.34,
+      angle: Math.PI + 0.18 + gauss() * (tier > 0.82 ? 0.68 : 0.42),
+      dist: 30 + Math.pow(rand(), 0.68) * 640,
+      size: tier > 0.9 ? 1.8 + rand() * 1.4 : tier > 0.45 ? 0.8 + rand() * 0.9 : 0.45 + rand() * 0.4,
+      alpha: tier > 0.9 ? 0.28 + rand() * 0.38 : 0.24 + rand() * 0.72,
+      driftY: -10 - rand() * 32,
+      swirl: (rand() - 0.5) * 18
+    };
+  });
 
   function createMistRenderer(canvasEl, startWindow = 0.54, span = 0.34) {
     const ctx = canvasEl ? canvasEl.getContext('2d') : null;
@@ -654,36 +659,51 @@ window.HUSHE.initAnimations = function initAnimations() {
 
       const ox = W - 18;
       const oy = H * 0.77;
-      const globalFade = raw > 0.72 ? Math.max(0, 1 - (raw - 0.72) / 0.28) : Math.min(1, raw / 0.12);
+      const globalFade = raw > 0.7 ? Math.max(0, 1 - (raw - 0.7) / 0.3) : Math.min(1, raw / 0.1);
 
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
 
-      const jetFlash = Math.max(0, 1 - Math.abs(raw - 0.25) / 0.35);
-      if (jetFlash > 0) {
-        const grad = ctx.createRadialGradient(ox, oy, 1, ox - 36, oy - 10, 88);
-        grad.addColorStop(0, `rgba(255, 255, 255, ${0.85 * jetFlash * globalFade})`);
-        grad.addColorStop(0.35, `rgba(255, 255, 255, ${0.35 * jetFlash * globalFade})`);
-        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(ox - 24, oy - 6, 88, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      // 1. Tight pressurized laminar nozzle core streak
+      const jetLen = 95 + Math.min(1, raw / 0.25) * 165;
+      const jetGrad = ctx.createLinearGradient(ox, oy, ox - jetLen, oy - jetLen * 0.18);
+      jetGrad.addColorStop(0, `rgba(255, 255, 255, ${0.95 * globalFade})`);
+      jetGrad.addColorStop(0.28, `rgba(255, 255, 255, ${0.42 * globalFade})`);
+      jetGrad.addColorStop(0.7, `rgba(255, 255, 255, ${0.1 * globalFade})`);
+      jetGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = jetGrad;
+      ctx.beginPath();
+      ctx.moveTo(ox, oy - 3);
+      ctx.lineTo(ox - jetLen, oy - jetLen * 0.18 - 44);
+      ctx.lineTo(ox - jetLen, oy - jetLen * 0.18 + 34);
+      ctx.lineTo(ox, oy + 3);
+      ctx.closePath();
+      ctx.fill();
 
+      // 2. Soft pressurized orifice bloom
+      const bloom = ctx.createRadialGradient(ox, oy, 1, ox - 28, oy - 5, 72);
+      bloom.addColorStop(0, `rgba(255, 255, 255, ${0.92 * globalFade})`);
+      bloom.addColorStop(0.4, `rgba(255, 255, 255, ${0.28 * globalFade})`);
+      bloom.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = bloom;
+      ctx.beginPath();
+      ctx.arc(ox - 20, oy - 4, 72, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 3. 36 swirling volumetric aerosol vapor puffs
       for (let i = 0; i < mistPuffs.length; i++) {
         const p = mistPuffs[i];
         const local = Math.max(0, Math.min(1, (raw - p.delay) / (1 - p.delay)));
         if (local <= 0) continue;
         const ease = 1 - Math.pow(1 - local, 3);
         const x = ox + Math.cos(p.angle) * p.dist * ease;
-        const y = oy + Math.sin(p.angle) * p.dist * ease - local * 18;
+        const y = oy + Math.sin(p.angle) * p.dist * ease + Math.sin(local * Math.PI) * p.swirl - local * 20;
         const r = p.rStart + (p.rEnd - p.rStart) * ease;
-        const a = p.alpha * globalFade * (1 - local * 0.45);
+        const a = p.alpha * globalFade * (1 - local * 0.42);
 
         const g = ctx.createRadialGradient(x, y, 0, x, y, r);
         g.addColorStop(0, `rgba(255, 255, 255, ${a})`);
-        g.addColorStop(0.5, `rgba(255, 255, 255, ${a * 0.45})`);
+        g.addColorStop(0.5, `rgba(255, 255, 255, ${a * 0.42})`);
         g.addColorStop(1, 'rgba(255, 255, 255, 0)');
         ctx.fillStyle = g;
         ctx.beginPath();
@@ -691,14 +711,15 @@ window.HUSHE.initAnimations = function initAnimations() {
         ctx.fill();
       }
 
+      // 4. 480 varied micro-droplets + subtle backlit bokeh flecks
       for (let i = 0; i < mistDroplets.length; i++) {
         const d = mistDroplets[i];
         const local = Math.max(0, Math.min(1, (raw - d.delay) / (1 - d.delay)));
         if (local <= 0) continue;
-        const ease = 1 - Math.pow(1 - local, 2.8);
+        const ease = 1 - Math.pow(1 - local, 2.7);
         const x = ox + Math.cos(d.angle) * d.dist * ease;
-        const y = oy + Math.sin(d.angle) * d.dist * ease + d.driftY * local * local;
-        const a = d.alpha * globalFade * (1 - local * 0.5);
+        const y = oy + Math.sin(d.angle) * d.dist * ease + Math.sin(local * Math.PI) * d.swirl + d.driftY * local * local;
+        const a = d.alpha * globalFade * (1 - local * 0.48);
         if (a <= 0.01) continue;
 
         ctx.fillStyle = `rgba(255, 255, 255, ${a})`;
@@ -772,9 +793,13 @@ window.HUSHE.initAnimations = function initAnimations() {
     scrollTrigger: { trigger: '#showcase', start: 'top 55%', once: true }
   });
 
-  // 6. Section 06 — Interactive Bottle-to-Man Spray Ritual
+  // 6. Section 09 — Interactive Bottle-to-Model Spray Ritual
   const ritualPin = document.querySelector('[data-ritual-pin]');
-  const renderRitualMist = createMistRenderer(document.querySelector('[data-ritual-canvas]'), 0.36, 0.44);
+  const ritualProgressBar = document.querySelector('[data-ritual-progress]');
+  const ritualStep1 = document.querySelector('[data-ritual-step="1"]');
+  const ritualStep2 = document.querySelector('[data-ritual-step="2"]');
+  const ritualStep3 = document.querySelector('[data-ritual-step="3"]');
+  const renderRitualMist = createMistRenderer(document.querySelector('[data-ritual-canvas]'), 0.34, 0.48);
 
   if (ritualPin) {
     const ritualTl = gsap.timeline({
@@ -782,37 +807,42 @@ window.HUSHE.initAnimations = function initAnimations() {
         trigger: '#ritual-spray',
         pin: ritualPin,
         start: 'top top',
-        end: () => `+=${window.innerHeight * 2.4}`,
-        scrub: 1.15,
+        end: () => `+=${window.innerHeight * 2.6}`,
+        scrub: 1.1,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
-          renderRitualMist(self.progress);
+          const p = self.progress;
+          renderRitualMist(p);
+          if (ritualProgressBar) ritualProgressBar.style.transform = `scaleX(${p})`;
+          if (ritualStep1) ritualStep1.classList.toggle('is-lit', p > 0.12);
+          if (ritualStep2) ritualStep2.classList.toggle('is-lit', p > 0.36);
+          if (ritualStep3) ritualStep3.classList.toggle('is-lit', p > 0.65);
         }
       }
     });
 
     ritualTl
-      .to('[data-ritual-rig]', { x: -16, y: -8, rotation: -12, duration: 0.25, ease: 'power2.out' }, 0)
-      .to('[data-ritual-cap]', { y: -60, x: 42, rotation: 20, duration: 0.22, ease: 'power2.out' }, 0.14)
-      .to('[data-ritual-nozzle]', { opacity: 1, y: -3, duration: 0.12, ease: 'power2.out' }, 0.2)
-      // Transparent PNG man appears smoothly as the bottle cap opens
+      .to('[data-ritual-rig]', { x: -18, y: -10, scale: 1.04, rotation: -13, duration: 0.25, ease: 'power2.out' }, 0)
+      .to('[data-ritual-cap]', { y: -62, x: 44, rotation: 22, duration: 0.22, ease: 'power2.out' }, 0.12)
+      .to('[data-ritual-nozzle]', { opacity: 1, y: -3, duration: 0.12, ease: 'power2.out' }, 0.18)
+      // Transparent PNG model appears smoothly as the bottle cap opens
       .fromTo(
         '[data-ritual-man]',
         { opacity: 0, x: -24, scale: 0.94 },
         { opacity: 1, x: 0, scale: 1, duration: 0.26, ease: 'power2.out' },
-        0.16
+        0.14
       )
-      .to('[data-ritual-nozzle]', { y: 0, duration: 0.04, ease: 'power2.in' }, 0.36)
-      .to('[data-ritual-nozzle]', { y: -3, duration: 0.05, ease: 'power2.out' }, 0.4)
+      .to('[data-ritual-nozzle]', { y: 0, duration: 0.04, ease: 'power2.in' }, 0.34)
+      .to('[data-ritual-nozzle]', { y: -3, duration: 0.05, ease: 'power2.out' }, 0.38)
       .fromTo(
         '[data-ritual-glow]',
         { opacity: 0, scale: 0.7 },
-        { opacity: 0.9, scale: 1.15, duration: 0.25, ease: 'power2.out' },
-        0.44
+        { opacity: 0.92, scale: 1.18, duration: 0.26, ease: 'power2.out' },
+        0.42
       )
-      .to('[data-ritual-glow]', { opacity: 0, duration: 0.16, ease: 'power1.in' }, 0.76)
-      .to('[data-ritual-nozzle]', { opacity: 0, duration: 0.08 }, 0.84)
-      .to('[data-ritual-cap]', { y: 0, x: 0, rotation: 0, duration: 0.18, ease: 'power2.inOut' }, 0.82);
+      .to('[data-ritual-glow]', { opacity: 0, duration: 0.18, ease: 'power1.in' }, 0.78)
+      .to('[data-ritual-nozzle]', { opacity: 0, duration: 0.08 }, 0.86)
+      .to('[data-ritual-cap]', { y: 0, x: 0, rotation: 0, duration: 0.18, ease: 'power2.inOut' }, 0.84);
   }
 
   // 6. Subtle Parallax Elements
