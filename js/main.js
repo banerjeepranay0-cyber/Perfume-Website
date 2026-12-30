@@ -56,6 +56,46 @@
     btn.addEventListener('click', closeMobileMenu);
   });
 
+  function syncSelectedProduct(id) {
+    const prod = PRODUCTS[id];
+    const list = INGREDIENTS && INGREDIENTS[id];
+    if (!prod) return;
+
+    if (typeof window.HUSHE.setActiveProduct === 'function') {
+      window.HUSHE.setActiveProduct(id);
+    }
+
+    // Sync Hero selector pills & details
+    document.querySelectorAll('[data-hero-pick]').forEach((b) => {
+      const active = b.getAttribute('data-hero-pick') === id;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    const hp = document.querySelector('[data-hero-price]');
+    const hv = document.querySelector('[data-hero-vol]');
+    const ha = document.querySelector('[data-hero-add]');
+    const hr = document.querySelector('[data-hero-reflection]');
+    if (hp) hp.textContent = `$${prod.price}`;
+    if (hv) hv.textContent = '100 ml · Eau de Parfum';
+    if (ha) ha.setAttribute('data-hero-add', prod.id);
+    if (hr) hr.src = prod.image;
+
+    // Sync Ingredients tabs & accord labels
+    document.querySelectorAll('[data-ing-tab]').forEach((t) => {
+      const active = t.getAttribute('data-ing-tab') === id;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    if (list) {
+      list.forEach((item, idx) => {
+        const nameEl = document.querySelector(`[data-ing-name="${idx}"]`);
+        const descEl = document.querySelector(`[data-ing-desc="${idx}"]`);
+        if (nameEl) nameEl.textContent = item.name;
+        if (descEl) descEl.textContent = item.desc;
+      });
+    }
+  }
+
   // Section 03 — Ingredients Product Switcher Tabs
   const ingTabs = document.querySelectorAll('[data-ing-tab]');
   const stageImgEl = document.querySelector('[data-stage-img="noir"]');
@@ -63,39 +103,22 @@
   ingTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const id = tab.getAttribute('data-ing-tab');
-      const list = INGREDIENTS && INGREDIENTS[id];
       const prod = PRODUCTS[id];
-      if (!list || !prod) return;
-
-      ingTabs.forEach((t) => {
-        t.classList.remove('is-active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      tab.classList.add('is-active');
-      tab.setAttribute('aria-selected', 'true');
+      if (!prod) return;
 
       const ingTexts = document.querySelectorAll('.ing__text');
-      const applyText = () => {
-        list.forEach((item, idx) => {
-          const nameEl = document.querySelector(`[data-ing-name="${idx}"]`);
-          const descEl = document.querySelector(`[data-ing-desc="${idx}"]`);
-          if (nameEl) nameEl.textContent = item.name;
-          if (descEl) descEl.textContent = item.desc;
-        });
-      };
-
       if (typeof gsap !== 'undefined' && ingTexts.length) {
         gsap.to(ingTexts, {
           opacity: 0,
           y: 6,
           duration: 0.14,
           onComplete: () => {
-            applyText();
+            syncSelectedProduct(id);
             gsap.to(ingTexts, { opacity: 1, y: 0, duration: 0.24, stagger: 0.04, ease: 'power2.out' });
           }
         });
       } else {
-        applyText();
+        syncSelectedProduct(id);
       }
 
       if (stageImgEl) {
@@ -308,10 +331,6 @@
   // Hero Orbital Fragrance Selector
   const heroPickBtns = document.querySelectorAll('[data-hero-pick]');
   const heroStageImg = document.querySelector('[data-stage-img="noir"]');
-  const heroReflectionImg = document.querySelector('[data-hero-reflection]');
-  const heroPriceEl = document.querySelector('[data-hero-price]');
-  const heroVolEl = document.querySelector('[data-hero-vol]');
-  const heroAddBtn = document.querySelector('[data-hero-add]');
 
   heroPickBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -319,17 +338,7 @@
       const prod = PRODUCTS[id];
       if (!prod) return;
 
-      heroPickBtns.forEach((b) => {
-        b.classList.remove('is-active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('is-active');
-      btn.setAttribute('aria-selected', 'true');
-
-      if (heroPriceEl) heroPriceEl.textContent = `$${prod.price}`;
-      if (heroVolEl) heroVolEl.textContent = '100 ml · Eau de Parfum';
-      if (heroAddBtn) heroAddBtn.setAttribute('data-hero-add', prod.id);
-      if (heroReflectionImg) heroReflectionImg.src = prod.image;
+      syncSelectedProduct(id);
 
       if (heroStageImg) {
         if (typeof gsap !== 'undefined') {

@@ -175,11 +175,24 @@ window.HUSHE.initAnimations = function initAnimations() {
     measure();
     return {
       setOffset: (v) => { offset = v; layout(offset); },
+      snapTo: (idx) => { offset = idx; layout(offset); },
+      goTo,
       N
     };
   }
 
   const carousel = initArcCarousel();
+  const PRODUCT_ORDER = ['noir-sculpt', 'amber-crystal', 'rose-crystal', 'sovereign-gold'];
+  let activeProductId = 'noir-sculpt';
+
+  window.HUSHE.setActiveProduct = (id) => {
+    if (!PRODUCT_ORDER.includes(id)) return;
+    activeProductId = id;
+    if (carousel) {
+      const idx = PRODUCT_ORDER.indexOf(id);
+      if (idx >= 0) carousel.snapTo(idx);
+    }
+  };
 
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
     if (preloader) preloader.style.display = 'none';
@@ -268,27 +281,52 @@ window.HUSHE.initAnimations = function initAnimations() {
       reflectionEl.style.opacity = String(0.24 * (1 - Math.min(1, t1 * 4)));
     }
 
-    // Phase 3: Compute exit progress strictly from live #collection top position
-    // so the bottle ALWAYS stays 100% visible while #ingredients is pinned on screen!
+    // Phase 3: Ingredients -> Merge smoothly into the matching bottle in #collection slider
     let liveExit = 0;
     if (collSection) {
       const cTop = collSection.getBoundingClientRect().top;
-      const startY = window.innerHeight * 0.92;
-      const endY = window.innerHeight * 0.35;
+      const startY = window.innerHeight * 0.94;
+      const endY = window.innerHeight * 0.04;
       if (cTop < startY) {
         liveExit = Math.max(0, Math.min(1, (startY - cTop) / (startY - endY)));
       }
     }
 
     if (liveExit > 0) {
-      const t2 = gsap.parseEase('power2.in')(liveExit);
-      const cx = window.innerWidth * 0.5;
-      const cy = window.innerHeight * 0.42;
-      x = x + (cx - x) * t2;
-      y = y + (cy - y) * t2;
-      scale = scale + (0.62 - scale) * t2;
+      const targetCard = document.querySelector(`.arc-card[data-product-id="${activeProductId}"]`);
+      const targetImg = targetCard ? targetCard.querySelector('.product-card__img') : null;
+      const baseH = hRect.height || baseW * 1.5;
+
+      let tx = window.innerWidth * 0.5;
+      let ty = window.innerHeight * 0.45;
+      let tScale = 0.62;
+
+      if (targetImg) {
+        const tRect = targetImg.getBoundingClientRect();
+        if (tRect.height > 20) {
+          tx = tRect.left + tRect.width / 2;
+          ty = tRect.top + tRect.height / 2;
+          tScale = tRect.height / baseH;
+        }
+      }
+
+      const t2 = gsap.parseEase('power2.inOut')(liveExit);
+      x = x + (tx - x) * t2;
+      y = y + (ty - y) * t2;
+      scale = scale + (tScale - scale) * t2;
       rot = rot * (1 - t2);
-      opacity = 1 - t2;
+
+      // Seamless merge handoff in the final 18% of travel
+      const mergeFade = liveExit > 0.82 ? Math.max(0, 1 - (liveExit - 0.82) / 0.18) : 1;
+      opacity = mergeFade;
+
+      if (targetImg) {
+        targetImg.style.opacity = liveExit < 0.78 ? '0.15' : String(Math.min(1, (liveExit - 0.78) / 0.16));
+      }
+    } else {
+      document.querySelectorAll('.arc-card .product-card__img').forEach((img) => {
+        img.style.opacity = '';
+      });
     }
 
     gsap.set(stageBottle, {
@@ -553,7 +591,8 @@ window.HUSHE.initAnimations = function initAnimations() {
       end: () => `+=${window.innerHeight * 2.2}`,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
-        carousel.setOffset(self.progress * (carousel.N - 1));
+        const startIdx = Math.max(0, PRODUCT_ORDER.indexOf(activeProductId));
+        carousel.setOffset(startIdx + self.progress * (carousel.N - 1));
       }
     });
 
