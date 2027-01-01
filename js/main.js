@@ -94,6 +94,33 @@
         if (descEl) descEl.textContent = item.desc;
       });
     }
+
+    // Sync Section 05 (FIND YOUR SIGNATURE SCENT.) tab & stage bottle to the same chosen bottle
+    const PRODUCT_TO_FAMILY = {
+      'noir-sculpt': 'oriental',
+      'amber-crystal': 'woody',
+      'rose-crystal': 'floral',
+      'sovereign-gold': 'fresh'
+    };
+    const famKey = PRODUCT_TO_FAMILY[id];
+    const fam = famKey && FAMILIES[famKey];
+    if (fam) {
+      document.querySelectorAll('[data-family]').forEach((fb) => {
+        const active = fb.getAttribute('data-family') === famKey;
+        fb.classList.toggle('is-active', active);
+        fb.setAttribute('aria-selected', String(active));
+      });
+      const fImg = document.querySelector('[data-family-img]');
+      const fTag = document.querySelector('[data-family-tag]');
+      const fProd = document.querySelector('[data-family-product]');
+      const fNotes = document.querySelector('[data-family-notes]');
+      const fCta = document.querySelector('[data-family-cta]');
+      if (fImg) { fImg.src = prod.image; fImg.alt = `${prod.name} — ${fam.tag}`; }
+      if (fTag) fTag.textContent = fam.tag;
+      if (fProd) fProd.textContent = prod.name;
+      if (fNotes) fNotes.textContent = fam.notes;
+      if (fCta) fCta.setAttribute('data-quick-view', prod.id);
+    }
   }
 
   // Section 03 — Ingredients Product Switcher Tabs

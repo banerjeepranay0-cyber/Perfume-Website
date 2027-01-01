@@ -341,21 +341,18 @@ window.HUSHE.initAnimations = function initAnimations() {
         const t4 = gsap.parseEase('power2.inOut')(pExp);
         const baseH = hRect.height || baseW * 1.5;
 
-        const activeCardImg = document.querySelector('.arc-card[data-active] .product-card__img');
+        const chosenCardImg = document.querySelector(`.arc-card[data-product-id="${activeProductId}"] .product-card__img`)
+          || document.querySelector('.arc-card[data-active] .product-card__img');
         let fromX = window.innerWidth * 0.5;
         let fromY = -window.innerHeight * 0.05;
         let fromScale = 0.68;
 
-        if (activeCardImg) {
-          const aRect = activeCardImg.getBoundingClientRect();
+        if (chosenCardImg) {
+          const aRect = chosenCardImg.getBoundingClientRect();
           if (aRect.height > 20) {
             fromX = aRect.left + aRect.width / 2;
             fromY = aRect.top + aRect.height / 2;
             fromScale = aRect.height / baseH;
-          }
-          // Sync stage bottle graphic with the active carousel bottle exiting into Experience
-          if (stageNoir && activeCardImg.getAttribute('src') && !stageNoir.src.endsWith(activeCardImg.getAttribute('src'))) {
-            stageNoir.setAttribute('src', activeCardImg.getAttribute('src'));
           }
         }
 
