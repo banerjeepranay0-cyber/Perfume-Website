@@ -2,11 +2,12 @@
 (function () {
   const { PRODUCTS, FAMILIES, INGREDIENTS, INFO } = window.HUSHE;
 
-  // Initialize animations
+  // Initialize animations & sync initial bottle across Hero, Ingredients, Collection, and Experience
   window.addEventListener('DOMContentLoaded', () => {
     if (typeof window.HUSHE.initAnimations === 'function') {
       window.HUSHE.initAnimations();
     }
+    syncSelectedProduct('noir-sculpt');
     renderCart();
   });
 
