@@ -221,6 +221,8 @@ window.HUSHE.initAnimations = function initAnimations() {
   const storySpacer = document.querySelector('.story__bottle-spacer');
   const ingSlot = document.querySelector('[data-ing-slot]');
   const collSection = document.getElementById('collection');
+  const expSection = document.getElementById('experience');
+  const familyImgEl = document.querySelector('[data-family-img]');
 
   let pStory = 0; // 0 = Hero, 1 = Story
   let pIng = 0;   // 0 = Story, 1 = Ingredients
@@ -327,6 +329,59 @@ window.HUSHE.initAnimations = function initAnimations() {
       document.querySelectorAll('.arc-card .product-card__img').forEach((img) => {
         img.style.opacity = '';
       });
+    }
+
+    // Phase 4: After Collection slider completes -> glide bottle into #experience (FIND YOUR SIGNATURE SCENT.)
+    if (expSection && familyImgEl) {
+      const eTop = expSection.getBoundingClientRect().top;
+      const eStart = window.innerHeight * 0.96;
+      const eEnd = window.innerHeight * 0.14;
+      if (eTop < eStart) {
+        const pExp = Math.max(0, Math.min(1, (eStart - eTop) / (eStart - eEnd)));
+        const t4 = gsap.parseEase('power2.inOut')(pExp);
+        const baseH = hRect.height || baseW * 1.5;
+
+        const activeCardImg = document.querySelector('.arc-card[data-active] .product-card__img');
+        let fromX = window.innerWidth * 0.5;
+        let fromY = -window.innerHeight * 0.05;
+        let fromScale = 0.68;
+
+        if (activeCardImg) {
+          const aRect = activeCardImg.getBoundingClientRect();
+          if (aRect.height > 20) {
+            fromX = aRect.left + aRect.width / 2;
+            fromY = aRect.top + aRect.height / 2;
+            fromScale = aRect.height / baseH;
+          }
+          // Sync stage bottle graphic with the active carousel bottle exiting into Experience
+          if (stageNoir && activeCardImg.getAttribute('src') && !stageNoir.src.endsWith(activeCardImg.getAttribute('src'))) {
+            stageNoir.setAttribute('src', activeCardImg.getAttribute('src'));
+          }
+        }
+
+        const fRect = familyImgEl.getBoundingClientRect();
+        const toX = fRect.left + fRect.width / 2;
+        const toY = fRect.top + fRect.height / 2;
+        const toScale = fRect.height > 20 ? fRect.height / baseH : 0.85;
+
+        x = fromX + (toX - fromX) * t4;
+        y = fromY + (toY - fromY) * t4;
+        scale = fromScale + (toScale - fromScale) * t4;
+        rot = -6 * (1 - t4);
+
+        // Fade in smoothly from Collection exit, then merge into Experience stage image
+        if (pExp < 0.15) {
+          opacity = pExp / 0.15;
+        } else if (pExp > 0.84) {
+          opacity = Math.max(0, 1 - (pExp - 0.84) / 0.16);
+        } else {
+          opacity = 1;
+        }
+
+        familyImgEl.style.opacity = pExp < 0.78 ? '0.2' : String(Math.min(1, (pExp - 0.78) / 0.18));
+      } else {
+        familyImgEl.style.opacity = '';
+      }
     }
 
     gsap.set(stageBottle, {
